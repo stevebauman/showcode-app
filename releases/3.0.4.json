@@ -1,0 +1,12 @@
+{
+    "id": "github-release-468664061",
+    "version": "3.0.4",
+    "publishedAt": "2026-12-03",
+    "title": "Showcode 3.0.4",
+    "description": "Showcode 3.0.4 is now available.",
+    "announce": true,
+    "content": "## What's Changed\n* Add leading icons to editor inputs by @stevebauman in https://github.com/stevebauman/showcode/pull/264\n* Add draggable numeric controls and per-side window padding by @stevebauman in https://github.com/stevebauman/showcode/pull/265\n\n\n**Full Changelog**: https://github.com/stevebauman/showcode/compare/v3.0.3...v3.0.4",
+    "tag": "v3.0.4",
+    "sourceUrl": "https://github.com/stevebauman/showcode/releases/tag/v3.0.4",
+    "rendererRef": "4d3dc576e8a76e5d29d19186e0065575fcad02c2"
+}
