@@ -1,0 +1,12 @@
+{
+    "id": "github-release-477241344",
+    "version": "3.1.1",
+    "publishedAt": "2026-12-10",
+    "title": "Showcode 3.1.1",
+    "description": "Showcode 3.1.1 is now available.",
+    "announce": true,
+    "content": "## macOS Dock fix\n\nShowcode now stays out of the macOS Dock when Codex launches it to render a screenshot. Open Showcode normally and the editor still appears in the Dock. [Showcode Desktop #7](https://github.com/stevebauman/showcode-app/pull/7)\n\n**Full Changelog**: https://github.com/stevebauman/showcode/compare/v3.1.0...v3.1.1",
+    "tag": "v3.1.1",
+    "sourceUrl": "https://github.com/stevebauman/showcode/releases/tag/v3.1.1",
+    "rendererRef": "18e236c596c9bd5ff8b6be2da99d5249fa6e2ef8"
+}
