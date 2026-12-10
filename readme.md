@@ -21,6 +21,18 @@ This repository wraps the Showcode web application as a native desktop app for m
 
 Pre-built binaries are available on the [releases page](https://github.com/stevebauman/showcode-app/releases) and at [showcode.app/buy](https://showcode.app/buy).
 
+## MCP
+
+Showcode can render code screenshots for a local MCP client without opening the editor. Add Showcode as a stdio server and pass the `--mcp` argument. For Codex on macOS, add this to `~/.codex/config.toml` and restart Codex:
+
+```toml
+[mcp_servers.showcode]
+command = "/Applications/Showcode.app/Contents/MacOS/Showcode"
+args = ["--mcp"]
+```
+
+Set `command` to the path of your Showcode executable. The `render_code_screenshot` tool takes `code` and a Shiki `language` ID. It also accepts `theme`, `title`, and `pixelRatio`, and returns a PNG image and its local temporary file path.
+
 ## Repository Structure
 
 ```

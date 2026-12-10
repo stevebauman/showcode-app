@@ -1,17 +1,21 @@
 import {app} from "electron";
 import {__DARWIN__} from "./platform.js";
+import {createScreenshotRenderer} from "./screenshotRenderer.js";
 
-// Quit when all windows are closed.
-app.on("window-all-closed", function () {
-    // On macOS it is common for applications and their menu bar
-    // to stay active until the user quits explicitly with Cmd + Q.
-    if (__DARWIN__) {
-        return;
-    }
+if (process.argv.includes("--mcp")) {
+    const renderScreenshot = createScreenshotRenderer();
+    const {startMcpServer} = await import("./mcp.js");
 
-    app.quit();
-});
+    await startMcpServer(renderScreenshot);
+} else {
+    // On macOS, keep the app active until the user quits explicitly.
+    app.on("window-all-closed", () => {
+        if (!__DARWIN__) {
+            app.quit();
+        }
+    });
 
-import "./desktop.js";
-import "./menu.js";
-import "./mainWindow.js";
+    await import("./desktop.js");
+    await import("./menu.js");
+    await import("./mainWindow.js");
+}
