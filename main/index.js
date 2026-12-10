@@ -2,7 +2,14 @@ import {app} from "electron";
 import {__DARWIN__} from "./platform.js";
 import {createScreenshotRenderer} from "./screenshotRenderer.js";
 
-if (process.argv.includes("--mcp")) {
+const isMcp = process.argv.includes("--mcp");
+
+if (__DARWIN__) {
+    // The app bundle starts as an accessory so MCP launches never register a Dock icon.
+    app.setActivationPolicy(isMcp ? "accessory" : "regular");
+}
+
+if (isMcp) {
     const renderer = createScreenshotRenderer();
     const {startMcpServer} = await import("./mcp.js");
 

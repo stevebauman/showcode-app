@@ -58,6 +58,9 @@
             }
         ],
         "mac": {
+            "extendInfo": {
+                "LSUIElement": true
+            },
             "target": [
                 {
                     "target": "default",
