@@ -9,7 +9,7 @@ export function createScreenshotRenderer() {
         serve({directory: "showcode/.output/public", partition});
     }
 
-    const url = new URL("/mcp-render/", devServerUrl || "app://-").href;
+    const url = new URL("/desktop/generator/", devServerUrl || "app://-").href;
 
     // The stdio connection owns the lifetime of this process.
     app.on("window-all-closed", () => {});
