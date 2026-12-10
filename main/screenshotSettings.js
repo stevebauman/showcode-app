@@ -39,7 +39,8 @@ export const screenshotSettings = z
             "Exact canvas height in CSS pixels. Automatically fits when omitted.",
         ),
         aspectRatio: z
-            .tuple([dimension, dimension])
+            .array(dimension)
+            .length(2)
             .describe(
                 "Canvas width-to-height ratio, such as [16, 9]. Applies when at most one dimension is supplied.",
             ),

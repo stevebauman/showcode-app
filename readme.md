@@ -23,15 +23,16 @@ Pre-built binaries are available on the [releases page](https://github.com/steve
 
 ## MCP
 
-Showcode can render code screenshots for a local MCP client without opening the editor. Add Showcode as a stdio server and pass the `--mcp` argument. For Codex on macOS, add this to `~/.codex/config.toml` and restart Codex:
+Showcode can render code screenshots for a local MCP client with the editor closed. The bundled stdio helper handles discovery and option lookup, then starts the renderer when you request a screenshot. For Codex on macOS, add or replace the Showcode entry in `~/.codex/config.toml` and restart Codex.
 
 ```toml
 [mcp_servers.showcode]
 command = "/Applications/Showcode.app/Contents/MacOS/Showcode"
-args = ["--mcp"]
+args = ["/Applications/Showcode.app/Contents/Resources/app.asar/main/mcp-helper.js"]
+env = { ELECTRON_RUN_AS_NODE = "1" }
 ```
 
-Set `command` to the path of your Showcode executable. The `render_code_screenshot` tool takes `code` and a Shiki `language` ID. It also accepts `theme`, `title`, and `pixelRatio`, and returns a PNG image and its local temporary file path.
+Update both paths if Showcode is installed somewhere else. The `render_code_screenshot` tool takes `code` and a Shiki `language` ID. It also accepts `theme`, `title`, and `pixelRatio`, and returns a PNG image and its local temporary file path.
 
 Use the optional `settings` object to style the screenshot. Its schema describes the built-in controls for the canvas, background, font, window, and scene. The `added`, `removed`, and `focused` inputs take one-based line numbers.
 
