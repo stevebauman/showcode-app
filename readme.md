@@ -33,6 +33,10 @@ args = ["--mcp"]
 
 Set `command` to the path of your Showcode executable. The `render_code_screenshot` tool takes `code` and a Shiki `language` ID. It also accepts `theme`, `title`, and `pixelRatio`, and returns a PNG image and its local temporary file path.
 
+Use the optional `settings` object to style the screenshot. Its schema describes the built-in controls for the canvas, background, font, window, and scene. The `added`, `removed`, and `focused` inputs take one-based line numbers.
+
+Use `list_render_options` with `kind` set to `themes`, `languages`, `backgrounds`, `fonts`, or `scenes` to find IDs. Pass an optional `query` to search by ID, display name, or alias.
+
 ## Repository Structure
 
 ```

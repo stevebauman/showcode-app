@@ -3,10 +3,10 @@ import {__DARWIN__} from "./platform.js";
 import {createScreenshotRenderer} from "./screenshotRenderer.js";
 
 if (process.argv.includes("--mcp")) {
-    const renderScreenshot = createScreenshotRenderer();
+    const renderer = createScreenshotRenderer();
     const {startMcpServer} = await import("./mcp.js");
 
-    await startMcpServer(renderScreenshot);
+    await startMcpServer(renderer);
 } else {
     // On macOS, keep the app active until the user quits explicitly.
     app.on("window-all-closed", () => {

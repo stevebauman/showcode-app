@@ -14,7 +14,7 @@ export function createScreenshotRenderer() {
     // The stdio connection owns the lifetime of this process.
     app.on("window-all-closed", () => {});
 
-    return async (input) => {
+    async function request(action, input) {
         await app.whenReady();
 
         const window = new BrowserWindow({
@@ -31,17 +31,15 @@ export function createScreenshotRenderer() {
 
         const result = Promise.withResolvers();
         const timeout = setTimeout(() => {
-            result.reject(new Error("Showcode timed out while rendering the screenshot."));
+            result.reject(new Error("Showcode's screenshot renderer timed out."));
         }, 30_000);
 
-        window.webContents.ipc.handle("screenshot-input", () => input);
-        window.webContents.ipc.once("screenshot-result", (_event, {image, error}) => {
+        window.webContents.ipc.handle("screenshot-input", () => ({action, input}));
+        window.webContents.ipc.once("screenshot-result", (_event, {value, error}) => {
             if (error) {
                 result.reject(new Error(error));
-            } else if (image?.startsWith("data:image/png;base64,")) {
-                result.resolve(image);
             } else {
-                result.reject(new Error("Showcode could not capture a PNG."));
+                result.resolve(value);
             }
         });
         window.webContents.once("render-process-gone", (_event, {reason}) => {
@@ -49,12 +47,27 @@ export function createScreenshotRenderer() {
         });
 
         try {
-            const [, image] = await Promise.all([window.loadURL(url), result.promise]);
+            const [, value] = await Promise.all([window.loadURL(url), result.promise]);
 
-            return image;
+            return value;
         } finally {
             clearTimeout(timeout);
             window.destroy();
         }
+    }
+
+    async function renderScreenshot(input) {
+        const image = await request("render", input);
+
+        if (!image?.startsWith("data:image/png;base64,")) {
+            throw new Error("Showcode could not capture a PNG.");
+        }
+
+        return image;
+    }
+
+    return {
+        renderScreenshot,
+        listRenderOptions: (kind) => request("list-options", {kind}),
     };
 }
