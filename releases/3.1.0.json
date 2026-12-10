@@ -1,0 +1,12 @@
+{
+    "id": "github-release-477117219",
+    "version": "3.1.0",
+    "publishedAt": "2026-12-10",
+    "title": "Showcode 3.1.0",
+    "description": "Showcode 3.1.0 is now available.",
+    "announce": true,
+    "content": "## Generate code screenshots from Codex\n\nShowcode Desktop can now render code screenshots for Codex with the editor closed. Ask Codex to turn a snippet into a PNG and choose the theme, font, background, canvas size, or other built-in styling. Codex can look up the available options from Showcode.\n\nTo connect Showcode, follow the [MCP setup instructions](https://github.com/stevebauman/showcode-app#mcp).\n\n## What's Changed\n* Show readable language names and support alias search by @stevebauman in https://github.com/stevebauman/showcode/pull/266\n* Fix API screenshots and share the renderer with MCP by @stevebauman in https://github.com/stevebauman/showcode/pull/267\n* Support built-in styling in the desktop screenshot generator by @stevebauman in https://github.com/stevebauman/showcode/pull/268\n\n\n**Full Changelog**: https://github.com/stevebauman/showcode/compare/v3.0.4...v3.1.0",
+    "tag": "v3.1.0",
+    "sourceUrl": "https://github.com/stevebauman/showcode/releases/tag/v3.1.0",
+    "rendererRef": "f25b9e402f98f256cc548bb7e4431b6e01afe7fa"
+}
