@@ -1,14 +1,13 @@
 import {mkdtemp, writeFile} from "node:fs/promises";
 import {tmpdir} from "node:os";
 import path from "node:path";
-import {app} from "electron";
 import {McpServer} from "@modelcontextprotocol/sdk/server/mcp.js";
 import {StdioServerTransport} from "@modelcontextprotocol/sdk/server/stdio.js";
 import {z} from "zod";
 import {screenshotSettings} from "./screenshotSettings.js";
 
-export async function startMcpServer({renderScreenshot, listRenderOptions}) {
-    const server = new McpServer({name: "showcode", version: app.getVersion()});
+export async function startMcpServer({version, render, listRenderOptions}) {
+    const server = new McpServer({name: "showcode", version});
     const transport = new StdioServerTransport();
 
     const lineNumbers = z.array(z.number().int().min(1).max(20_000)).max(20_000);
@@ -94,38 +93,40 @@ export async function startMcpServer({renderScreenshot, listRenderOptions}) {
                 settings: screenshotSettings.optional(),
             },
         },
-        async (input) => {
-            const dataUrl = await renderScreenshot(input).catch((error) => {
-                if (/^(Language|Theme) .+ (?:not found|not included)/.test(error.message)) {
-                    throw new Error(
-                        `${error.message} Use list_render_options to find a supported ID.`,
-                        {
-                            cause: error,
-                        },
-                    );
-                }
-
-                throw error;
-            });
-            const data = dataUrl.slice("data:image/png;base64,".length);
-            const png = Buffer.from(data, "base64");
-            const directory = await mkdtemp(path.join(tmpdir(), "showcode-"));
-            const file = path.join(directory, "screenshot.png");
-
-            await writeFile(file, png);
-
-            return {
-                content: [
-                    {type: "text", text: `PNG saved to ${file}`},
-                    {type: "image", mimeType: "image/png", data},
-                ],
-                structuredContent: {path: file},
-            };
-        },
+        (input, {signal}) => render(input, signal),
     );
 
-    process.stdin.once("end", () => app.quit());
+    process.stdin.once("end", () => void server.close());
     await server.connect(transport);
+}
+
+export async function saveScreenshot(image, {includeImage = true} = {}) {
+    const dataUrl = await image.catch((error) => {
+        if (/^(Language|Theme) .+ (?:not found|not included)/.test(error.message)) {
+            throw new Error(`${error.message} Use list_render_options to find a supported ID.`, {
+                cause: error,
+            });
+        }
+
+        throw error;
+    });
+    const data = dataUrl.slice("data:image/png;base64,".length);
+    const directory = await mkdtemp(path.join(tmpdir(), "showcode-"));
+    const file = path.join(directory, "screenshot.png");
+
+    await writeFile(file, Buffer.from(data, "base64"));
+
+    return screenshotResult(file, includeImage ? data : undefined);
+}
+
+export function screenshotResult(file, data) {
+    const content = [{type: "text", text: `PNG saved to ${file}`}];
+
+    if (data !== undefined) {
+        content.push({type: "image", mimeType: "image/png", data});
+    }
+
+    return {content, structuredContent: {path: file}};
 }
 
 function normalizeOption(value) {

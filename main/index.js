@@ -11,9 +11,17 @@ if (__DARWIN__) {
 
 if (isMcp) {
     const renderer = createScreenshotRenderer();
-    const {startMcpServer} = await import("./mcp.js");
+    const {saveScreenshot, startMcpServer} = await import("./mcp.js");
 
-    await startMcpServer(renderer);
+    process.stdin.once("end", () => app.quit());
+    await startMcpServer({
+        version: app.getVersion(),
+        listRenderOptions: renderer.listRenderOptions,
+        render: (input) =>
+            saveScreenshot(renderer.renderScreenshot(input), {
+                includeImage: process.env.SHOWCODE_MCP_FILE_ONLY !== "1",
+            }),
+    });
 } else {
     // On macOS, keep the app active until the user quits explicitly.
     app.on("window-all-closed", () => {
